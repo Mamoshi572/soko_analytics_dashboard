@@ -10,6 +10,15 @@ import {
 } from 'react-icons/fa';
 import './Dashboard.css';
 
+// At the top, after imports
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000'
+    ? 'https://soko-analytics-api.onrender.com'  // Replace with your Render URL
+    : 'http://localhost:5000';
+
+// Update all axios calls
+// From: axios.get('http://localhost:5000/api/dashboard/overview')
+// To: axios.get(`${API_URL}/api/dashboard/overview`)
+
 const Dashboard = () => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);

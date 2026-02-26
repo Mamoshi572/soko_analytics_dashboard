@@ -8,6 +8,15 @@ const PORT = 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Near the top, after imports
+const corsOptions = {
+    origin: process.env.NODE_ENV === 'production' 
+        ? ['https://benson-portfolio-mu.vercel.app', 'https://your-frontend-url.vercel.app']
+        : 'http://localhost:3000',
+    optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
 
 // Helper function to format KES
 const formatKES = (amount) => {
